@@ -28,4 +28,4 @@ Welcome to the silo-issues wiki!
 
 [32 and 64 bit indexing in Silo](32_and_64_bit_indexing_in_Silo)
 
-[HPC HDF5](hpc-hdf5/Home)
+[HPC HDF5](foo)
