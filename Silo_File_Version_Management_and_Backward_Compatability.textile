@@ -1,0 +1,32 @@
+h1. Silo File Version Management and Backward Compatability
+
+Can a file produced with a newer version of the Silo library be read by an older version of the library? This question gets at the _heart_ of what it means for Silo to maintain _backward compatability_ in its file format.
+
+This question is both similar to but also entirely different from the issue of API (Application Programming Interface) and ABI (Application Binary Interface) version compatability. API and ABI backward compatability have to do with compile-time, link-time and run-time behavior of the _interface_ between a library and its clients. File format compatability has to do with compatability in presistent data produced by a library and its clients.
+
+As new releases of the Silo library are made, the changes typically fall into two broad categories; _additions_ and _changes_. Additions involve the introduction of _new_ objects, functions and/or options. Changes involve adjustments to _existing_ objects, functions and/or options.
+
+h2. Additions
+
+For the most part, additions in Silo have historically been handled in such a way that backward compatability is never threatened. At the same time, it is also understood that there can be no expectation that an older version of the library be able to handle those objects in a file that represent _additions_. So, where _additions_ are concerned, backward compatability means primarily that any _additions_ that might exist in the file don't get in the way of the library's ability to deal with everything else in the file. While there may be some minimal ability of an older library to handle _additions_, this is not even required for backward compatability. For example, suppose between releases _A_ and _B_ of Silo, a new object type, _Foo_, is added. The existance of a _Foo_ object in a file produced with releasae _B_ of Silo will not prevent a workflow using release _A_ from being able to read everything but objects of type _Foo_.
+
+h2. Some Mathematical Rigor
+
+Characterizing backward compatability can become complicated. It involves combinations of changes in applications using Silo, the Silo library itself and any TPLs (third party libraries) Silo may use (e.g. HDF5). It also depends on what objects and features a given application is using either directly in Silo or indirectly through one of Silo's TPLs. Finally, backward compatability may also hinge on whether applications are producers, consumers or both of Silo data.
+
+Here, we'll try to use the simplest scenario in which all of the key issues can be explained.
+* So, suppose there are two applications, _X_ and _U_ and later versions of these same applications, _Y_ and _V_, respectively.
+* Also, suppose there are two versions of the Silo library, _A_ and later version _B_.
+* Applications _X_ and _U_, both using release _A_ of Silo, routinely exchange data. We denote this as _X/A_ <-> _U/A_.
+* Next, consider all possible objects, functions and options in a release, say _A_ of Silo. Denote this as _A(*)_= @{@ a in A | a is an object, function or option @}@.
+* Lets suppose applicaton _X_ uses a subset of these, denoted by _A(X)_= @{@ a in A | X uses a @}@. Likewise, for application _U_, we have _A(U)_= @{@ a in A | U uses a @}@.
+* Going from release _A_ to release _B_ of Silo involved both _additions_ and _changes_, and some changes are not backward compatable (maybe correct mathematical term is invertible?).
+** The _additions_ imply that _B(@*@)_ _contains_ _A(@*@)_.
+** The _changes_ imply that there exists objects, functions or options in _B_ that are != same in _A_.
+* Now, what happens when application _X_ upgrades to the newer Silo? Suppose that release _B_ of Silo is different from _A_ in that it includes both _additions_ and _changes_.
+
+* Does _X/A_ <-> _X/B_ work?
+** It should. Its the same application, _X_, just using (compiled and linked with) a newer version of Silo. However, if release _B_ of Silo involves _changes_ to _existing_ objects, its possible those changes could prevent release _A_ from properly reading them. Whenever possible (and this has been true throughout 99% of Silo's history), we try to avoid this situation.
+* Does _X/B_ <-> _U/A_ work?
+** It should work as well as _X/A_ <-> _U/A_ did.
+
