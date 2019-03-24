@@ -1,0 +1,41 @@
+h1. Wiki
+
+This redmine project site is devoted to LLNL's contract with HDF Group to address HPC specific enhancements of HDF5 library. A detailed statement of work is "here":http://visitbugs.ornl.gov/attachments/70/hdf_sow4.pdf.
+
+This site will serve as a platform for all project related documentation and to provide visibility on project planning and progress. [Added by Neelam]
+
+The material here is not presently organized in any particular way. As the project evolves, all participants should feel free to re-organize material as necessary including adding editing existing pages, adding new pages, and/or changing overall structure of the wiki. All developer's comments are welcomed and encouraged. Since the material is revision controlled. No one should worry about making changes that result in some _loss_ of something somone else valued.
+
+h2. Extended topic areas
+
+* [[Multi-threaded cores and HPC-HDF5]]
+* [[Ideal Block-Based VFD]]
+* [[Compression for Exascale]]
+* [[ZFP Compressor]]
+* [[Poor Man's vs. Rich Mans' Parallel I/O]]
+* "Results and Experiences using PDB-based PMPIO on Luster, GFPS and Panasas":http://visitbugs.ornl.gov/attachments/43/Langer-pf3d-IO-study-Mar2011-final1.pdf
+* "Chunking in HDF5":https://visitbugs.ornl.gov/attachments/37/chunk_write_actions.doc.pdf
+* [[Parallel Benchmarking]]
+* [[HPC Book Chapter Outline]]
+* [[Metadata Caching]]
+* [[Axom and HDF5]]
+
+h2. Planning, tracking and management related documents
+
+* [[Release Management]]
+* [[Quarter 1 Activites]]
+* [[Bi-Weekly Meeting Notes]]
+* [[Monthly HDF Group Reports]]
+* [[HDF5_Install_LLNL]]
+* "Software Test Status":ftp://ftp.hdfgroup.uiuc.edu/pub/outgoing/acheng/SW_Regularly_Tested_LLNL.pdf
+* Possible procedure for _agile_ tracking of an _iteration_
+** Once we agree upon what should go into an agile _iteration_, we could then add a redmine _issue_ for each item and then track progress of each item. People working on said items can add notes, etc. as progress proceeds. Comments?
+
+h2. Other resources
+
+* "Silo Web Site":http://silo.llnl.gov
+* "HDF5 Web Site":http://www.hdfgroup.org/HDF5
+* "Agile Programming Overview":http://en.wikipedia.org/wiki/Agile_software_development
+* "List of uploaded PDF files":http://visitbugs.ornl.gov/projects/hpc-hdf5/wiki/pdfs#Pdfs
+
+
