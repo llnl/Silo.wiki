@@ -27,3 +27,5 @@ Welcome to the silo-issues wiki!
 [Using C structs as a kind of namespace mechanism to reduce global symbol bloat](Using_C_structs_as_a_kind_of_namespace_mechanism_to_reduce_global_symbol_bloat)
 
 [32 and 64 bit indexing in Silo](32_and_64_bit_indexing_in_Silo)
+
+[HPC HDF5](./hpc-hdf5/Home)
