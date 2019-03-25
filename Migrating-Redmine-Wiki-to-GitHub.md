@@ -14,7 +14,7 @@ I wound up using Redemin's wiki on visitbugs to write a lot of useful content. A
     wget -O "$var.textile" "https://visitbugs.ornl.gov/projects/silo/wiki/$var?format=txt"
   done < foo
   ```
-The above script creates link in `Home.md` and then wget's the file into file with `.textile` extension.
+The above script creates link in `Home.md` and then wget's the file into file with `.textile` extension. Note the `?format=txt` at the end of the page URLs. That is essential to get the raw ascii text the files are formatted in.
 
 5. For each file with attachments, went to bottom of Redmine page in browser, where all attachments are listed, grapped each link by right clicking and manuall wget those images. There weren't a lot of these. If there had been, I would have scripted it.
 
