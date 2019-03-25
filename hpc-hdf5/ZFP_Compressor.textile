@@ -35,8 +35,8 @@ h2. Lossless vs. Lossy compression
 
 Just to give an idea of zfp's utility, below are a few images that show how zfp compares with other compressors.  By comparison, @gzip --best@ gives you 1.04x lossless compression on this data set, while fpzip (a lossless compressor also written by Peter Lindstrom) gives 1.11x lossless compression.  Even at 89x zfp compression (i.e. 0.72 bits/value compared to the original 64 bits/value), you'll be hard pressed to tell that the data has been compressed.  Its concievable this is good enough for vis dumps or for expanding the effective memory to allow much larger data sets to be visualized in-core.  For instance, a 4K^3 grid fits comfortably on my 8 GB laptop at this compression level.  We're working on adding such "decompression on demand" to VisIt.  A similar capability could easily be supported through HDF5 via chunking.
 
-!uncompressed.png! !isabela4x.png!
-!fpzip13x.png! !zfp89x.png!
+!./hpc-hdf5/uncompressed.png! !./hpc-hdf5/isabela4x.png!
+!./hpc-hdf5/fpzip13x.png! !./hpc-hdf5/zfp89x.png!
 
 h2. HDF5 Filter using ZFP
 
