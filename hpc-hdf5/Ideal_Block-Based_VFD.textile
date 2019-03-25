@@ -1,0 +1,48 @@
+h1. Ideal Block-Based VFD Characteristics
+
+Some of these characteristics may be mutually exclusive. Which, I don't know. Let's elaborate as we flesh out what this thing looks like.
+
+What is the ideal, block-based Virtual File Driver to support PMPIO?
+# Blocks are either pure meta-data (MD) or pure-raw data (RD)
+** In HDF5-1.8.4, Mark M. tried all sorts of lib parameters effecting _small block size_ and MD cache size and none of these and the expected effect, in the VFD of causing blocks of VFD file space to be 100% MD or 100% RD.
+# MD blocks can be written throughout file (e.g. don't have to let MD grow without bound and write at close)
+# Block size of RD controlled independently of MD
+# Application can specify how many MD blocks and RD blocks are allowed to be kept in memory at any one time and/or total memory that is allowed to be used by VFD to cache/buffer blocks.
+# When file is closed, whatever blocks are still in memory are written in increasing file index order.
+** Furhthermore, blocks that occur next to each other in file are written in larger I/O requests
+*** May require copies to larger buffer just before write
+# Produces a single file out the bottom (not one for RD and one for MD)
+# Can be re-opened correctly by any _standard_ HDF5 VFD (e.g. sec2 for example)
+# PMPIO _baton handoff_ is performed on the _open_ file.
+** Means in-memory state of file is message-passed to next processor rather than written on proc _i_ as the result of a close and then read back onto proc _i+1_ as result of an open. However, from an API utilization standpoint, might look to the application like it is _closing_ and then later _opening_ the file but message-pass optimization occurs transparently under the covers.
+** Means that whatever _state_ is passed around does NOT grow as number of processors the baton is passed between grows.
+** Is informed by HDF5's higher level MD cache of the _N hottest hot spots_ of MD, where _N_ is a variable chosen by caller
+*** In presence of a VFD that already does LRU preemption on MD blocks, this may not be worth the effort to implement (Mainzer), particularly if it results in file that can be opened only by creator/writer VFD.
+# Employs a _least recently used_ MD block pre-emption algorithm for deciding which MD blocks to page out to disk and when
+** This may be viable alternative to maintaining explicit knowledge of MD _hot spots_ in the VFD
+# Can handle MD async.  (And likely RD async)
+# A perfect block-based VFD decorolates chunks from I/O requests.
+** A block-based VFD winds up _decorellating_ HDF5 _chunks_ from actual I/O requests. So, where before I highly objected to HDF5 _chunking_ my data due to artificial I/O fragmentation into chunks that occcurs (by the way, am I wrong or does HDF5 wind up issuing I/O requests _chunk-at-a-time_ with _chunked_ datasets), on a block-based VFD like this, I don't really much care any more 'cause the block-based VFD will wind up aggregating those into larger _real_ I/O requests anyways.
+# Computes diagnostic statistics for performance debugging (e.g. like Silo's VFD currently does)
+# Can use MPI under the covers to aggregate blocks from different MPI-tasks 'files' to a single, shared file on disk.
+# Option to ship blocks off processor via MPI message to...
+** Other processors sitting idle within MPI_WORLD_COMM but set aside explicitly to handle I/O
+** Special _service software_ running on the actual I/O nodes of the system
+
+
+h2. Internal HDF5 lib communication with VFD.
+
+The internal parts of HDF5 lib can communicate directly with VFD by adding what amounts to _out of band_ read/write messages to the VFD. Currently, there is a _mem type_ tag on each message that indicates the type of _memory_ HDF5 is sending to or requesting from the VFD. We could add new _types_ to this enum to support messages to be sent between HDF5 lib proper and VFD. For example, to send information of _hot spots_ in MD, HDF5 lib could _write_ data to VFD with mem_type of @MD_HOT_SPOTS@. The VFD would advertise to HDF5 if and what kind of _out of band_ messaging it supports. So, HDF5 would only send such messages to VFDs that claim to support them. This way, however, its possible for HDF5 lib proper to communicate with VFD without changing existing VFD API.  (QAK: Cool idea!)
+
+Likewise, HDF5 lib could request information from VFD by a _read_ method with an appropriate mem_type.
+
+h2. Stackable VFDs
+
+Given the variety of different functionality listed above and the desire for good software engineering practices and results, it seems likely that teasing apart the different kinds of functionality into multiple aspects, tied together by a common VFD framework would be desirable.  The HDF Group has tackled this before, and nearly finished a prototype.  We should resurrect that project and implement it, so that these features can be combined flexibly by application developers.
+
+Possible VFD aspects, from characteristics above:
+
+* Accessing and caching pages from the file (i.e. "page buffering")
+* PMPIO baton passing/state transfer between processes participating in accessing a file
+* Performance/diagnostic logging of I/O operations
+* Asynchronous I/O
