@@ -1,5 +1,7 @@
 h1. Using C structs as a kind of namespace mechanism to reduce global symbol bloat
 
+The discussion here is similar to material described "elsewhere":https://ejrh.wordpress.com/2012/01/24/namespaces-in-c/
+
 Well designed libraries have source code distributed among a number of different compilation modules (e.g. source files).
 
 A problem with this for C libraries is that symbols that are not really part of the public API wind up polluting the global namespace for the sole purpose that different compilation modules can share and find them.
