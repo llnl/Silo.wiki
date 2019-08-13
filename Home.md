@@ -11,6 +11,6 @@
 * [Namescheme'd Multi-block Objects with Empty/Missing Blocks](Namescheme'd_Multi-block_Objects_with_EmptyMissing_Blocks)
 * [Silo on OS X](Silo_on_OS_X)
 * [Silo File Version Management and Backward Compatability](Silo_File_Version_Management_and_Backward_Compatability)
-* [Using C structs as a kind of namespace mechanism to reduce global symbol bloat](Using C structs as a kind of namespace mechanism to reduce global symbol bloat)
+* [Using C structs as a kind of namespace mechanism to reduce global symbol bloat](Using-C-structs-as-a-kind-of-namespace-mechanism-to-reduce-global-symbol-bloat)
 * [32 and 64 bit indexing in Silo](32_and_64_bit_indexing_in_Silo)
 * [HPC HDF5](hpc_hdf5)
