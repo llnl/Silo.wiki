@@ -196,9 +196,9 @@ Not shown in the diagram above, at each level in the directory hierarchy, there 
 
 We developed a few Python scripts that use VisIt together with VisIt's Python Queries to export *any database* VisIt is capable of reading into this all-encompassing Spark database.
 
-"Python Query Script (hdfs_export.vpq)":http://visit.ilight.com/svn/visit/trunk/src/tools/hdfs_export/hdfs_export.vpq
-"Driver Script (hdfs_export_driver.py)":http://visit.ilight.com/svn/visit/trunk/src/tools/hdfs_export/hdfs_export_driver.py
-"Utilities (hdfs_export_utils.py)":http://visit.ilight.com/svn/visit/trunk/src/tools/hdfs_export/hdfs_export_utils.py used by the above scripts.
+"Python Query Script (hdfs_export.vpq)":https://github.com/visit-dav/visit/blob/develop/src/tools/data/hdfs_export/hdfs_export.vpq
+"Driver Script (hdfs_export_driver.py)":https://github.com/visit-dav/visit/blob/develop/src/tools/data/hdfs_export/hdfs_export_driver.py
+"Utilities (hdfs_export_utils.py)":https://github.com/visit-dav/visit/blob/develop/src/tools/data/hdfs_export/hdfs_export_utils.py used by the above scripts.
 
 To use these scripts to export a given VisIt database to the Spark friendly format described above, you would run VisIt from a directory containing the above 3 python files
 
