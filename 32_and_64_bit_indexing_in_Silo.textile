@@ -1,6 +1,6 @@
 h1. 32 and 64 bit size and indexing types in Silo
 
-Be sure also to look at issues #1934 and #1935
+Be sure also to look at issues [#35](https://github.com/LLNL/Silo/issues/35) and [#36](https://github.com/LLNL/Silo/issues/36)
 
 h2. Integer sizing in Silo objects and API calls
 
